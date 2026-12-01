@@ -14,8 +14,14 @@ public static class Recursion
     /// </summary>
     public static int SumSquaresRecursive(int n)
     {
-        // TODO Start Problem 1
-        return 0;
+        if (n <= 0)
+        {
+            return 0;
+        }
+        else
+        {
+            return (n * n) + SumSquaresRecursive(n - 1);   
+        }
     }
 
     /// <summary>
@@ -39,7 +45,23 @@ public static class Recursion
     /// </summary>
     public static void PermutationsChoose(List<string> results, string letters, int size, string word = "")
     {
-        // TODO Start Problem 2
+        // Comprobamos si la palabra que estamos construyendo ya tiene el tamaño solicitado.
+        if (word.Length == size)
+        {
+            // Si ya tiene el tamaño correcto, agregamos la palabra a la lista de resultados.
+            results.Add(word);
+            // Terminamos esta llamada de la función porque ya encontramos una permutación válida.
+            return;
+        }
+        // Recorremos todas las letras que todavía tenemos disponibles.
+        for (int i = 0; i < letters.Length; i++)
+        {
+            // Creamos una nueva cadena eliminando la letra que acabamos de elegir.
+            string lettersLeft = letters.Remove(i, 1);
+            // Llamamos nuevamente a la función, utilizando las letras restantes
+            // y agregando la letra elegida a la palabra que estamos construyendo.
+            PermutationsChoose(results, lettersLeft, size, word + letters[i]);
+        }
     }
 
     /// <summary>
@@ -95,12 +117,20 @@ public static class Recursion
             return 2;
         if (s == 3)
             return 4;
+        if (remember == null)
+        {
+            remember = new Dictionary<int, decimal>();
+        }
+        if (remember.ContainsKey(s))
+        {
+            return remember[s];
+        }
 
-        // TODO Start Problem 3
-
-        // Solve using recursion
-        decimal ways = CountWaysToClimb(s - 1) + CountWaysToClimb(s - 2) + CountWaysToClimb(s - 3);
+        decimal ways = CountWaysToClimb(s - 1, remember) + CountWaysToClimb(s - 2, remember) + CountWaysToClimb(s - 3, remember);
+        remember[s] = ways;
         return ways;
+        
+            
     }
 
     /// <summary>
@@ -118,7 +148,17 @@ public static class Recursion
     /// </summary>
     public static void WildcardBinary(string pattern, List<string> results)
     {
-        // TODO Start Problem 4
+        if (!pattern.Contains("*"))
+        {
+            results.Add(pattern);
+            return;
+        }
+
+        int position = pattern.IndexOf("*");
+        string patternWithZero = pattern.Substring(0, position) + "0" + pattern.Substring(position + 1);
+        string patternWithOne = pattern.Substring(0, position) + "1" + pattern.Substring(position + 1);
+        WildcardBinary(patternWithZero, results);
+        WildcardBinary(patternWithOne, results);
     }
 
     /// <summary>
